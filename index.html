@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shri Bazar — Download Android App (APK)</title>
+  <meta name="description" content="Download the official Shri Bazar Android APK directly. Fast, safe, and easy installation." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#072222',
+              card: '#0B2D2D',
+              cardBorder: '#164646',
+              pillBg: '#061E1E',
+              pillBorder: '#1E4E4E',
+              stepBg: '#082424',
+              stepBorder: '#1B4B4B',
+              divider: '#153E3E',
+              yellowStart: '#FACC15',
+              yellowEnd: '#FDE047',
+              orange: '#F25C05',
+              tealRing: '#00A88F',
+            },
+          },
+          boxShadow: {
+            'card-glow': '0 24px 60px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(22, 70, 70, 0.75)',
+            'cta-glow': '0 10px 32px -4px rgba(250, 204, 21, 0.32), 0 4px 12px rgba(0, 0, 0, 0.25)',
+            'cta-glow-hover': '0 14px 38px -2px rgba(250, 204, 21, 0.48), 0 6px 16px rgba(0, 0, 0, 0.3)',
+            'badge-glow': '0 0 36px rgba(0, 168, 143, 0.28)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle radial ambient glow matching the dark teal aesthetic */
+    body {
+      background-color: #072222;
+      background-image:
+        radial-gradient(circle at 50% 18%, rgba(16, 185, 129, 0.12) 0%, rgba(7, 34, 34, 0) 55%),
+        radial-gradient(circle at 50% 100%, rgba(11, 45, 45, 0.85) 0%, #072222 70%);
+      min-height: 100vh;
+    }
+
+    /* Smooth pulse animation for the status pill dot */
+    @keyframes statusPulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.65);
+      }
+      50% {
+        opacity: 0.9;
+        transform: scale(1.12);
+        box-shadow: 0 0 0 6px rgba(250, 204, 21, 0);
+      }
+    }
+
+    .status-dot {
+      animation: statusPulse 2.2s infinite ease-in-out;
+    }
+
+    /* Primary CTA gradient matching the screenshot button */
+    .btn-apk-gradient {
+      background: linear-gradient(90deg, #FACC15 0%, #FDE047 100%);
+    }
+
+    .btn-apk-gradient:hover {
+      background: linear-gradient(90deg, #FDE047 0%, #FEF08A 100%);
+    }
+
+    /* Toast entrance/exit transitions */
+    .toast-enter {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .toast-exit {
+      transform: translateY(18px) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="text-white antialiased selection:bg-yellow-400 selection:text-slate-900 flex items-center justify-center p-4 sm:p-6 md:p-8">
+
+  <!-- Main Centered App Download Card Container -->
+  <main class="w-full max-w-[440px] bg-brand-card border border-brand-cardBorder rounded-[24px] shadow-card-glow px-5 py-8 sm:px-8 sm:py-10 relative overflow-hidden">
+
+    <!-- Subtle top inner highlight -->
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-400/25 to-transparent"></div>
+
+    <!-- 1. Circular Brand Logo Badge (Top Center) -->
+    <div class="flex justify-center mb-6">
+      <div class="relative w-[132px] h-[132px] sm:w-[144px] sm:h-[144px] rounded-full shadow-badge-glow flex items-center justify-center">
+        <!-- Custom SVG Circular Emblem for Shri Bazar -->
+        <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-md" role="img" aria-label="Shri Bazar Official Emblem">
+          <defs>
+            <!-- Outer Teal Ring Gradient -->
+            <linearGradient id="tealRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0D7C72" />
+              <stop offset="50%" stop-color="#055C54" />
+              <stop offset="100%" stop-color="#03443E" />
+            </linearGradient>
+
+            <!-- Bright Orange-Red Brand Gradient -->
+            <linearGradient id="orangeBrandGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FF5500" />
+              <stop offset="55%" stop-color="#F24400" />
+              <stop offset="100%" stop-color="#D93200" />
+            </linearGradient>
+
+            <!-- Soft Inner Shadow for Crisp White Center -->
+            <filter id="innerCenterShadow" x="-10%" y="-10%" width="120%" height="120%">
+              <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#000000" flood-opacity="0.14" />
+            </filter>
+          </defs>
+
+          <!-- Outer Dark Translucent Teal Halo -->
+          <circle cx="110" cy="110" r="108" fill="#063834" />
+
+          <!-- Outer Teal Border Ring -->
+          <circle cx="110" cy="110" r="103" fill="url(#tealRingGrad)" />
+
+          <!-- Crisp White Outer Separator Ring -->
+          <circle cx="110" cy="110" r="95" fill="#FFFFFF" />
+
+          <!-- Thick Bright Orange Ring -->
+          <circle cx="110" cy="110" r="89" fill="url(#orangeBrandGrad)" />
+
+          <!-- Subtle Thin Gold-White Accent Line inside Orange Ring -->
+          <circle cx="110" cy="110" r="83.5" fill="none" stroke="#FFE0B2" stroke-width="1" stroke-opacity="0.65" />
+
+          <!-- Crisp White Circular Center Disc -->
+          <circle cx="110" cy="110" r="78" fill="#FFFFFF" filter="url(#innerCenterShadow)" />
+
+          <!-- Bright Orange-Red Royal Crown at the Top -->
+          <g transform="translate(110, 56)">
+            <!-- Crown Base Curve Band -->
+            <path d="M -23 14 Q 0 10 23 14 L 22 18.5 Q 0 14.5 -22 18.5 Z" fill="url(#orangeBrandGrad)" />
+            <!-- Crown Body & 5 Points -->
+            <path
+              d="M -22 12.5 L -28 -5 L -14 3.5 L 0 -11 L 14 3.5 L 28 -5 L 22 12.5 Q 0 8.5 -22 12.5 Z"
+              fill="url(#orangeBrandGrad)"
+              stroke="#C92E00"
+              stroke-width="0.6"
+              stroke-linejoin="round"
+            />
+            <!-- Crown Jewels / Dots on Tips -->
+            <circle cx="-28.5" cy="-7" r="2.7" fill="#FF5500" />
+            <circle cx="-14.5" cy="-2" r="2.2" fill="#FF5500" />
+            <circle cx="0" cy="-14" r="3.2" fill="#FF5500" />
+            <circle cx="14.5" cy="-2" r="2.2" fill="#FF5500" />
+            <circle cx="28.5" cy="-7" r="2.7" fill="#FF5500" />
+            <!-- Subtle White Cutout Dots inside Crown Base -->
+            <circle cx="-11" cy="7.5" r="1.5" fill="#FFFFFF" fill-opacity="0.9" />
+            <circle cx="0" cy="5.5" r="1.7" fill="#FFFFFF" fill-opacity="0.9" />
+            <circle cx="11" cy="7.5" r="1.5" fill="#FFFFFF" fill-opacity="0.9" />
+          </g>
+
+          <!-- Left Curved Decorative Swoosh Flanking 'श्री' -->
+          <path
+            d="M 79 84 C 60 88, 53 102, 58 112 C 62 119, 73 122, 86 121 C 74 118, 65 113, 64 106 C 63 97, 70 89, 79 84 Z"
+            fill="url(#orangeBrandGrad)"
+          />
+
+          <!-- Right Curved Decorative Swoosh Flanking 'श्री' -->
+          <path
+            d="M 141 84 C 160 88, 167 102, 162 112 C 158 119, 147 122, 134 121 C 146 118, 155 113, 156 106 C 157 97, 150 89, 141 84 Z"
+            fill="url(#orangeBrandGrad)"
+          />
+
+          <!-- Bold Stylized Red-Orange Devanagari Text 'श्री' in Center -->
+          <text
+            x="110"
+            y="114"
+            text-anchor="middle"
+            fill="url(#orangeBrandGrad)"
+            font-family="'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif"
+            font-weight="900"
+            font-size="46"
+          >
+            श्री
+          </text>
+
+          <!-- Horizontal Accent Bar above 'बाजार' (Shirorekha emphasis) -->
+          <rect x="64" y="125" width="92" height="3.2" rx="1.6" fill="url(#orangeBrandGrad)" />
+
+          <!-- Bold Red-Orange Devanagari Text 'बाजार' Directly Below -->
+          <text
+            x="110"
+            y="151"
+            text-anchor="middle"
+            fill="url(#orangeBrandGrad)"
+            font-family="'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif"
+            font-weight="900"
+            font-size="31"
+            letter-spacing="0.5"
+          >
+            बाजार
+          </text>
+
+          <!-- Subtle Bottom Curved Flourish -->
+          <path
+            d="M 72 162 Q 110 156 148 162 Q 110 159 72 162 Z"
+            fill="url(#orangeBrandGrad)"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <!-- 2. Brand Title & Subtitle -->
+    <div class="text-center">
+      <h1 class="font-display text-[34px] sm:text-[38px] font-extrabold tracking-tight leading-tight">
+        <span class="text-white">Shri </span><span class="text-[#FACC15]">Bazar</span>
+      </h1>
+
+      <p class="mt-3 text-[14.5px] sm:text-[15.5px] leading-relaxed text-[#CBD5E1] max-w-[320px] mx-auto font-normal">
+        Your app is ready. Download the Android application using the button below.
+      </p>
+    </div>
+
+    <!-- 3. Status Pill Badge -->
+    <div class="mt-6 flex justify-center">
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-brand-pillBg border border-brand-pillBorder shadow-inner">
+        <span class="w-2 h-2 rounded-full bg-[#FACC15] status-dot"></span>
+        <span class="text-[11.5px] sm:text-[12px] font-bold uppercase tracking-[0.09em] text-slate-100">
+          ANDROID APP AVAILABLE
+        </span>
+      </div>
+    </div>
+
+    <!-- 4. Primary CTA Button & Direct Download Caption -->
+    <div class="mt-6">
+      <a
+        id="downloadApkBtn"
+        href="#download"
+        role="button"
+        aria-label="Download Shri Bazar Android APK"
+        class="btn-apk-gradient w-full h-[54px] sm:h-[58px] rounded-[14px] shadow-cta-glow hover:shadow-cta-glow-hover active:scale-[0.985] transition-all duration-200 flex items-center justify-center gap-2.5 text-[#091E1E] font-bold text-[16.5px] sm:text-[17.5px] tracking-[-0.01em] cursor-pointer select-none focus:outline-none focus:ring-2 focus:ring-yellow-300 focus:ring-offset-2 focus:ring-offset-[#0B2D2D]"
+      >
+        <!-- Crisp Download Tray & Arrow Icon -->
+        <svg class="w-5 h-5 stroke-[2.4] text-[#091E1E] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span id="downloadBtnText">Download APK</span>
+      </a>
+
+      <!-- Caption directly below button -->
+      <p class="mt-3 text-center text-[12.5px] sm:text-[13px] text-[#94A3B8] font-normal tracking-wide">
+        Android application package <span class="mx-1 text-[#64748B]">&bull;</span> Direct download
+      </p>
+    </div>
+
+    <!-- 5. Subtle Horizontal Divider -->
+    <div class="my-7 border-t border-brand-divider"></div>
+
+    <!-- 6. "How to install" 3-Step Section -->
+    <section aria-labelledby="how-to-install-heading">
+      <h2 id="how-to-install-heading" class="text-center text-[15.5px] sm:text-[16.5px] font-bold text-white tracking-tight mb-4">
+        How to install
+      </h2>
+
+      <!-- 3-Column Grid of Rounded Dark Cards -->
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+        <!-- Step 1 -->
+        <div class="bg-brand-stepBg border border-brand-stepBorder rounded-[14px] px-2.5 py-4 sm:px-3 sm:py-4.5 flex flex-col items-center text-center transition-colors duration-200 hover:border-[#266363]">
+          <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FACC15] text-[#091E1E] font-extrabold text-[13px] sm:text-[14px] flex items-center justify-center shadow-sm mb-2.5">
+            1
+          </div>
+          <p class="text-[11.5px] sm:text-[12.5px] leading-[1.35] text-[#CBD5E1] font-medium">
+            Tap Download APK
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-brand-stepBg border border-brand-stepBorder rounded-[14px] px-2.5 py-4 sm:px-3 sm:py-4.5 flex flex-col items-center text-center transition-colors duration-200 hover:border-[#266363]">
+          <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FACC15] text-[#091E1E] font-extrabold text-[13px] sm:text-[14px] flex items-center justify-center shadow-sm mb-2.5">
+            2
+          </div>
+          <p class="text-[11.5px] sm:text-[12.5px] leading-[1.35] text-[#CBD5E1] font-medium">
+            Open the downloaded file
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-brand-stepBg border border-brand-stepBorder rounded-[14px] px-2.5 py-4 sm:px-3 sm:py-4.5 flex flex-col items-center text-center transition-colors duration-200 hover:border-[#266363]">
+          <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FACC15] text-[#091E1E] font-extrabold text-[13px] sm:text-[14px] flex items-center justify-center shadow-sm mb-2.5">
+            3
+          </div>
+          <p class="text-[11.5px] sm:text-[12.5px] leading-[1.35] text-[#CBD5E1] font-medium">
+            Follow install prompt
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Interactive Download Feedback Toast Notification -->
+  <div
+    id="downloadToast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 inset-x-4 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[360px] bg-[#061E1E] border border-[#1E4E4E] text-white rounded-2xl shadow-2xl p-4 flex items-start gap-3.5 transition-all duration-300 toast-exit z-50"
+  >
+    <div class="w-9 h-9 rounded-xl bg-yellow-400/15 border border-yellow-400/30 flex items-center justify-center shrink-0 mt-0.5">
+      <svg class="w-5 h-5 text-[#FACC15]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" y1="15" x2="12" y2="3" />
+      </svg>
+    </div>
+    <div class="flex-1 min-w-0">
+      <p class="text-[13.5px] font-bold text-white leading-snug">
+        Starting ShriBazar.apk download...
+      </p>
+      <p class="text-[12px] text-[#94A3B8] mt-0.5 leading-relaxed">
+        Check your browser downloads bar and tap the file once complete.
+      </p>
+    </div>
+    <button
+      id="closeToastBtn"
+      type="button"
+      aria-label="Close notification"
+      class="text-slate-400 hover:text-white p-1 rounded-lg transition-colors"
+    >
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    /**
+     * Configuration Constant:
+     * Replace APK_URL with your hosted Android .apk file link (e.g., "https://yourdomain.com/ShriBazar.apk")
+     */
+    const APK_URL = "#download";
+    const APK_FILENAME = "ShriBazar.apk";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const downloadBtn = document.getElementById("downloadApkBtn");
+      const downloadBtnText = document.getElementById("downloadBtnText");
+      const toast = document.getElementById("downloadToast");
+      const closeToastBtn = document.getElementById("closeToastBtn");
+      let toastTimeout = null;
+
+      // Sync anchor href if an external APK_URL is provided
+      if (APK_URL && APK_URL !== "#download") {
+        downloadBtn.setAttribute("href", APK_URL);
+        downloadBtn.setAttribute("download", APK_FILENAME);
+      }
+
+      function showToast() {
+        clearTimeout(toastTimeout);
+        toast.classList.remove("toast-exit");
+        toast.classList.add("toast-enter");
+
+        toastTimeout = setTimeout(() => {
+          hideToast();
+        }, 5000);
+      }
+
+      function hideToast() {
+        toast.classList.remove("toast-enter");
+        toast.classList.add("toast-exit");
+      }
+
+      downloadBtn.addEventListener("click", (event) => {
+        try {
+          // If no real external URL is set yet, prevent jumping to "#" and simulate clean download feedback
+          if (!APK_URL || APK_URL === "#download") {
+            event.preventDefault();
+          }
+
+          // Show toast notification
+          showToast();
+
+          // Subtle temporary button state feedback
+          const originalLabel = "Download APK";
+          downloadBtnText.textContent = "Downloading...";
+          setTimeout(() => {
+            downloadBtnText.textContent = originalLabel;
+          }, 2200);
+        } catch (err) {
+          console.error("Download trigger error:", err);
+        }
+      });
+
+      closeToastBtn.addEventListener("click", hideToast);
+    });
+  </script>
+</body>
+</html>
